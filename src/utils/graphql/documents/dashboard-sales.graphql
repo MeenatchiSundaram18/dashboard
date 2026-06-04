@@ -1,0 +1,129 @@
+query DashboardSalesSummary($channel: String) {
+  todayRevenue: ordersTotal(period: TODAY, channel: $channel) {
+    gross {
+      amount
+      currency
+    }
+  }
+  monthRevenue: ordersTotal(period: THIS_MONTH, channel: $channel) {
+    gross {
+      amount
+      currency
+    }
+  }
+}
+
+query DashboardOrdersInPeriod($first: Int, $where: OrderWhereInput) {
+  orders(first: $first, where: $where, sortBy: { field: CREATED_AT, direction: DESC }) {
+    totalCount
+    edges {
+      node {
+        id
+        total {
+          gross {
+            amount
+            currency
+          }
+        }
+      }
+    }
+  }
+}
+
+query ReportTopSellingProducts($channel: String!, $period: ReportingPeriod!, $first: Int) {
+  reportProductSales(channel: $channel, period: $period, first: $first) {
+    edges {
+      node {
+        id
+        name
+        sku
+        quantityOrdered
+        revenue(period: $period) {
+          gross {
+            amount
+            currency
+          }
+        }
+        product {
+          id
+          name
+          thumbnail(size: 64) {
+            url
+            alt
+          }
+        }
+      }
+    }
+  }
+}
+
+query DashboardRecentOrders($first: Int, $sortBy: OrderSortingInput) {
+  orders(first: $first, sortBy: $sortBy) {
+    edges {
+      node {
+        id
+        number
+        created
+        userEmail
+        paymentStatus
+        billingAddress {
+          firstName
+          lastName
+        }
+        total {
+          gross {
+            amount
+            currency
+          }
+        }
+      }
+    }
+  }
+}
+
+query DashboardOrdersWithLines($first: Int, $where: OrderWhereInput) {
+  orders(first: $first, where: $where, sortBy: { field: CREATED_AT, direction: DESC }) {
+    totalCount
+    edges {
+      node {
+        id
+        created
+        channel {
+          slug
+        }
+        total {
+          gross {
+            amount
+            currency
+          }
+        }
+        lines {
+          id
+          quantity
+          productName
+          variantName
+          productSku
+          totalPrice {
+            gross {
+              amount
+              currency
+            }
+          }
+          variant {
+            id
+            sku
+            name
+            product {
+              id
+              name
+              thumbnail(size: 64) {
+                url
+                alt
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

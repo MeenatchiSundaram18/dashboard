@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  admin:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_SALEOR_API_URL: ${NEXT_PUBLIC_SALEOR_API_URL}
+        NEXT_PUBLIC_SALEOR_AUTH_TOKEN_KEY: ${NEXT_PUBLIC_SALEOR_AUTH_TOKEN_KEY:-uat}
+        NEXT_PUBLIC_SALEOR_AUTH_ACCOUNT_KEY: ${NEXT_PUBLIC_SALEOR_AUTH_ACCOUNT_KEY:-account}
+        NEXT_PUBLIC_SALEOR_CHANNEL: ${NEXT_PUBLIC_SALEOR_CHANNEL:-default-channel}
+        NEXT_PUBLIC_SALEOR_RESET_PASSWORD_URL: ${NEXT_PUBLIC_SALEOR_RESET_PASSWORD_URL}
+        NEXT_PUBLIC_APP_ENV: ${NEXT_PUBLIC_APP_ENV:-production}
+        NEXT_PUBLIC_API_TIMEOUT: ${NEXT_PUBLIC_API_TIMEOUT:-30000}
+        SALEOR_API_TOKEN: ${SALEOR_API_TOKEN:-}
+        API_PROD_URL: ${API_PROD_URL:-http://localhost:3000/api/}
+    container_name: fastkart-admin
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    networks:
+      - caddy-network
+    environment:
+      NODE_ENV: production
+      SALEOR_API_TOKEN: ${SALEOR_API_TOKEN:-}
+
+networks:
+  caddy-network:
+    external: true

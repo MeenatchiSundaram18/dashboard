@@ -1,0 +1,306 @@
+query OrderDetails($id: ID!) {
+  order(id: $id) {
+    id
+    number
+    created
+    status
+    statusDisplay
+    actions
+    paymentStatus
+    paymentStatusDisplay
+    chargeStatus
+    userEmail
+    customerNote
+    pickedLinesMetafield: metafield(key: "fastkart_picked_lines")
+    shippingMethodName
+    shippingMethods {
+      id
+      name
+      price {
+        amount
+        currency
+      }
+    }
+    channel {
+      id
+      name
+      slug
+    }
+    total {
+      gross {
+        amount
+        currency
+      }
+    }
+    subtotal {
+      gross {
+        amount
+        currency
+      }
+    }
+    shippingPrice {
+      gross {
+        amount
+        currency
+      }
+    }
+    totalBalance {
+      amount
+      currency
+    }
+    totalAuthorized {
+      amount
+      currency
+    }
+    totalCharged {
+      amount
+      currency
+    }
+    totalCanceled {
+      amount
+      currency
+    }
+    totalGrantedRefund {
+      amount
+      currency
+    }
+    billingAddress {
+      firstName
+      lastName
+      companyName
+      streetAddress1
+      streetAddress2
+      city
+      cityArea
+      postalCode
+      countryArea
+      phone
+      country {
+        code
+        country
+      }
+    }
+    shippingAddress {
+      firstName
+      lastName
+      companyName
+      streetAddress1
+      streetAddress2
+      city
+      cityArea
+      postalCode
+      countryArea
+      phone
+      country {
+        code
+        country
+      }
+    }
+    lines {
+      id
+      productName
+      variantName
+      productSku
+      quantity
+      quantityFulfilled
+      quantityToFulfill
+      allocations {
+        id
+        quantity
+        warehouse {
+          id
+          name
+        }
+      }
+      variant {
+        id
+        name
+        sku
+        trackInventory
+        stocks {
+          id
+          quantity
+          quantityAllocated
+          warehouse {
+            id
+            name
+          }
+        }
+      }
+      unitPrice {
+        gross {
+          amount
+          currency
+        }
+      }
+      totalPrice {
+        gross {
+          amount
+          currency
+        }
+      }
+      thumbnail(size: 64) {
+        url
+        alt
+      }
+    }
+    fulfillments {
+      id
+      fulfillmentOrder
+      status
+      statusDisplay
+      trackingNumber
+      warehouse {
+        id
+        name
+      }
+      lines {
+        id
+        quantity
+        orderLine {
+          id
+          productName
+          variantName
+          productSku
+        }
+      }
+    }
+    invoices {
+      id
+      number
+      status
+      createdAt
+      url
+      message
+    }
+    transactions {
+      id
+      name
+      message
+      pspReference
+      actions
+      authorizedAmount {
+        amount
+        currency
+      }
+      chargedAmount {
+        amount
+        currency
+      }
+      refundedAmount {
+        amount
+        currency
+      }
+      canceledAmount {
+        amount
+        currency
+      }
+      chargePendingAmount {
+        amount
+        currency
+      }
+      refundPendingAmount {
+        amount
+        currency
+      }
+      cancelPendingAmount {
+        amount
+        currency
+      }
+    }
+    grantedRefunds {
+      id
+      createdAt
+      reason
+      status
+      shippingCostsIncluded
+      amount {
+        amount
+        currency
+      }
+      transaction {
+        id
+      }
+    }
+    events {
+      id
+      date
+      type
+      message
+      user {
+        email
+      }
+    }
+  }
+}
+
+mutation OrderUpdate($id: ID!, $input: OrderUpdateInput!) {
+  orderUpdate(id: $id, input: $input) {
+    order {
+      id
+      userEmail
+    }
+    errors {
+      field
+      message
+      code
+    }
+  }
+}
+
+mutation OrderLineUpdate($id: ID!, $input: OrderLineInput!) {
+  orderLineUpdate(id: $id, input: $input) {
+    order {
+      id
+      total {
+        gross {
+          amount
+          currency
+        }
+      }
+    }
+    orderLine {
+      id
+      quantity
+    }
+    errors {
+      field
+      message
+      code
+    }
+  }
+}
+
+mutation OrderNoteAdd($order: ID!, $input: OrderNoteInput!) {
+  orderNoteAdd(order: $order, input: $input) {
+    order {
+      id
+    }
+    event {
+      id
+      date
+      message
+    }
+    errors {
+      field
+      message
+      code
+    }
+  }
+}
+
+mutation UpdateOrderPickedLines($id: ID!, $input: [MetadataInput!]!) {
+  updateMetadata(id: $id, input: $input) {
+    item {
+      ... on Order {
+        id
+        pickedLinesMetafield: metafield(key: "fastkart_picked_lines")
+      }
+    }
+    errors {
+      field
+      message
+      code
+    }
+  }
+}

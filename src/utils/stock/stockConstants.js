@@ -1,0 +1,2 @@
+export const LOW_STOCK_THRESHOLD_PRESETS = [1, 10, 20];
+export const INITIAL_LOW_STOCK_THRESHOLD = 10;

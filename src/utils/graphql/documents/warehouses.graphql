@@ -1,0 +1,14 @@
+query WarehouseList($first: Int = 100, $filter: WarehouseFilterInput, $sort: WarehouseSortingInput) {
+  warehouses(first: $first, filter: $filter, sortBy: $sort) {
+    edges {
+      node {
+        id
+        name
+      }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}

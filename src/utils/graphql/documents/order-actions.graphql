@@ -1,0 +1,254 @@
+mutation OrderFulfill($orderId: ID!, $input: OrderFulfillInput!) {
+  orderFulfill(order: $orderId, input: $input) {
+    order {
+      id
+    }
+    errors {
+      field
+      message
+      code
+    }
+  }
+}
+
+mutation OrderFulfillmentApprove($id: ID!, $notifyCustomer: Boolean!, $allowStockToBeExceeded: Boolean) {
+  orderFulfillmentApprove(id: $id, notifyCustomer: $notifyCustomer, allowStockToBeExceeded: $allowStockToBeExceeded) {
+    order {
+      id
+    }
+    errors {
+      field
+      message
+      code
+    }
+  }
+}
+
+mutation OrderFulfillmentCancel($id: ID!, $input: FulfillmentCancelInput!) {
+  orderFulfillmentCancel(id: $id, input: $input) {
+    order {
+      id
+    }
+    errors {
+      field
+      message
+      code
+    }
+  }
+}
+
+mutation OrderFulfillmentUpdateTracking($id: ID!, $input: FulfillmentUpdateTrackingInput!) {
+  orderFulfillmentUpdateTracking(id: $id, input: $input) {
+    order {
+      id
+    }
+    errors {
+      field
+      message
+      code
+    }
+  }
+}
+
+mutation InvoiceRequest($orderId: ID!) {
+  invoiceRequest(orderId: $orderId) {
+    invoice {
+      id
+      number
+      status
+      url
+    }
+    order {
+      id
+    }
+    errors {
+      field
+      message
+      code
+    }
+  }
+}
+
+mutation InvoiceEmailSend($id: ID!) {
+  invoiceSendNotification(id: $id) {
+    invoice {
+      id
+      number
+      status
+    }
+    errors {
+      field
+      message
+      code
+    }
+  }
+}
+
+mutation OrderUpdateShipping($id: ID!, $input: OrderUpdateShippingInput!) {
+  orderUpdateShipping(order: $id, input: $input) {
+    order {
+      id
+      shippingMethodName
+    }
+    errors {
+      field
+      message
+      code
+    }
+  }
+}
+
+mutation OrderRefund($id: ID!, $amount: PositiveDecimal!) {
+  orderRefund(id: $id, amount: $amount) {
+    order {
+      id
+    }
+    errors {
+      field
+      message
+      code
+    }
+  }
+}
+
+mutation OrderFulfillmentRefundProducts($order: ID!, $input: OrderRefundProductsInput!) {
+  orderFulfillmentRefundProducts(order: $order, input: $input) {
+    order {
+      id
+    }
+    fulfillment {
+      id
+    }
+    errors {
+      field
+      message
+      code
+    }
+  }
+}
+
+mutation FulfillmentReturnProducts($order: ID!, $input: OrderReturnProductsInput!) {
+  orderFulfillmentReturnProducts(order: $order, input: $input) {
+    order {
+      id
+    }
+    returnFulfillment {
+      id
+    }
+    replaceOrder {
+      id
+    }
+    errors {
+      field
+      message
+      code
+    }
+  }
+}
+
+mutation OrderGrantRefundCreate($orderId: ID!, $input: OrderGrantRefundCreateInput!) {
+  orderGrantRefundCreate(id: $orderId, input: $input) {
+    grantedRefund {
+      id
+    }
+    order {
+      id
+    }
+    errors {
+      field
+      message
+      code
+    }
+  }
+}
+
+mutation TransactionRequestAction($action: TransactionActionEnum!, $transactionId: ID!, $amount: PositiveDecimal, $reason: String, $reasonReferenceId: ID) {
+  transactionRequestAction(actionType: $action, id: $transactionId, amount: $amount, refundReason: $reason, refundReasonReference: $reasonReferenceId) {
+    transaction {
+      id
+    }
+    errors {
+      field
+      message
+      code
+    }
+  }
+}
+
+mutation TransactionRequestRefundForGrantedRefund($grantedRefundId: ID!, $transactionId: ID) {
+  transactionRequestRefundForGrantedRefund(grantedRefundId: $grantedRefundId, id: $transactionId) {
+    transaction {
+      id
+    }
+    errors {
+      field
+      message
+      code
+    }
+  }
+}
+
+mutation TransactionCreate($orderId: ID!, $transaction: TransactionCreateInput!, $transactionEvent: TransactionEventInput) {
+  transactionCreate(id: $orderId, transaction: $transaction, transactionEvent: $transactionEvent) {
+    transaction {
+      id
+    }
+    errors {
+      field
+      message
+      code
+    }
+  }
+}
+
+mutation OrderMarkAsPaid($id: ID!, $transactionReference: String) {
+  orderMarkAsPaid(id: $id, transactionReference: $transactionReference) {
+    order {
+      id
+    }
+    errors {
+      field
+      message
+      code
+    }
+  }
+}
+
+mutation OrderCapture($id: ID!, $amount: PositiveDecimal!) {
+  orderCapture(id: $id, amount: $amount) {
+    order {
+      id
+    }
+    errors {
+      field
+      message
+      code
+    }
+  }
+}
+
+mutation OrderVoid($id: ID!) {
+  orderVoid(id: $id) {
+    order {
+      id
+    }
+    errors {
+      field
+      message
+      code
+    }
+  }
+}
+
+mutation OrderCancel($id: ID!) {
+  orderCancel(id: $id) {
+    order {
+      id
+    }
+    errors {
+      field
+      message
+      code
+    }
+  }
+}

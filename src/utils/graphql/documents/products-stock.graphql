@@ -1,0 +1,114 @@
+query StockSummaryCounts($lowStockMax: Int!) {
+  outOfStockProducts: products(first: 1, filter: { stockAvailability: OUT_OF_STOCK }) {
+    totalCount
+  }
+  lowStockProducts: products(first: 1, filter: { stocks: { quantity: { gte: 1, lte: $lowStockMax } } }) {
+    totalCount
+  }
+  inStockProducts: products(first: 1, filter: { stockAvailability: IN_STOCK }) {
+    totalCount
+  }
+}
+
+query ProductStockDetail($id: ID!, $channel: String) {
+  product(id: $id, channel: $channel) {
+    id
+    name
+    slug
+    thumbnail(size: 128) {
+      url
+    }
+    variants {
+      id
+      name
+      sku
+      quantityAvailable
+      trackInventory
+      stocks {
+        quantity
+        warehouse {
+          id
+          name
+        }
+      }
+    }
+  }
+}
+
+mutation ProductVariantStocksUpdate($variantId: ID!, $stocks: [StockInput!]!) {
+  productVariantStocksUpdate(variantId: $variantId, stocks: $stocks) {
+    productVariant {
+      id
+      quantityAvailable
+      stocks {
+        quantity
+        warehouse {
+          id
+          name
+        }
+      }
+    }
+    errors {
+      field
+      message
+      code
+    }
+  }
+}
+
+mutation ProductVariantStocksCreate($variantId: ID!, $stocks: [StockInput!]!) {
+  productVariantStocksCreate(variantId: $variantId, stocks: $stocks) {
+    productVariant {
+      id
+      quantityAvailable
+      stocks {
+        quantity
+        warehouse {
+          id
+          name
+        }
+      }
+    }
+    errors {
+      field
+      message
+      code
+    }
+  }
+}
+
+query ProductStockList($first: Int!, $after: String, $filter: ProductFilterInput, $channel: String) {
+  products(first: $first, after: $after, channel: $channel, filter: $filter, sortBy: { field: NAME, direction: ASC }) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      hasPreviousPage
+      startCursor
+      endCursor
+    }
+    edges {
+      node {
+        id
+        name
+        slug
+        thumbnail(size: 64) {
+          url
+        }
+        variants {
+          id
+          name
+          sku
+          quantityAvailable
+          trackInventory
+          stocks {
+            quantity
+            warehouse {
+              id
+              name
+            }
+          }
+        }
+      }
+    }
+  }
+}
